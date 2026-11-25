@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Work Resources - Change Password</title>
+  <style>
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100%;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      color: #1f2937;
+      background:
+        radial-gradient(circle at 72% 45%, rgba(255, 255, 255, 0.22), transparent 45%),
+        linear-gradient(135deg, #5d7f9d 0%, #7d9cb6 48%, #4d6c88 100%);
+    }
+    .page-shell {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .card {
+      width: 100%;
+      max-width: 820px;
+      background: #ffffff;
+      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.35);
+      border: 1px solid rgba(255, 255, 255, 0.6);
+      overflow: hidden;
+    }
+    .header {
+      position: relative;
+      padding: 20px 28px 16px;
+      background: linear-gradient(180deg, #f7fbff 0%, #dceaf6 100%);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 6px;
+      background: linear-gradient(145deg, #2b7bb9, #184e77);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 16px;
+      box-shadow: inset 0 1px 1px rgba(255,255,255,0.5);
+    }
+    .brand-title {
+      font-size: 26px;
+      line-height: 1.15;
+      font-weight: 400;
+      color: #1e293b;
+    }
+    .brand-sub {
+      font-size: 12px;
+      color: #475569;
+      margin-top: 2px;
+    }
+    .help-link {
+      font-size: 12px;
+      font-weight: 600;
+      color: #1e293b;
+      text-decoration: none;
+      margin-top: 26px;
+      cursor: pointer;
+    }
+    .help-link:hover { text-decoration: underline; }
+    .accent-bar {
+      height: 4px;
+      background: linear-gradient(90deg, #f59e0b 0%, #fbbf24 55%, #fde68a 100%);
+    }
+    .body {
+      padding: 46px 36px 56px;
+      min-height: 270px;
+      background: #ffffff;
+    }
+    .form-wrap {
+      max-width: 440px;
+      margin: 0 auto;
+    }
+    .form-row {
+      display: grid;
+      grid-template-columns: 150px 1fr;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .form-row label {
+      text-align: right;
+      font-size: 12px;
+      color: #222;
+      user-select: none;
+    }
+    .form-row input {
+      width: 100%;
+      height: 24px;
+      padding: 2px 6px;
+      font-size: 12px;
+      border: 1px solid #7f9db9;
+      background: #fff;
+      outline: none;
+    }
+    .form-row input:focus {
+      border-color: #2563eb;
+      box-shadow: 0 0 0 1px rgba(37, 99, 235, 0.25);
+    }
+    .btn-row {
+      display: flex;
+      justify-content: flex-end;
+      gap: 6px;
+      margin-top: 16px;
+    }
+    button {
+      min-width: 68px;
+      height: 24px;
+      padding: 0 12px;
+      font-size: 12px;
+      background: linear-gradient(180deg, #f8fafc 0%, #e2e8f0 100%);
+      border: 1px solid #64748b;
+      color: #111827;
+      cursor: pointer;
+    }
+    button:hover:not(:disabled) {
+      background: linear-gradient(180deg, #eff6ff 0%, #dbeafe 100%);
+      border-color: #2563eb;
+    }
+    button:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+    .msg {
+      margin-top: 14px;
+      font-size: 12px;
+      line-height: 1.5;
+      padding: 8px 10px;
+      display: none;
+    }
+    .msg.error {
+      display: block;
+      background: #fef2f2;
+      border: 1px solid #fca5a5;
+      color: #991b1b;
+    }
+    .msg.success {
+      display: block;
+      background: #f0fdf4;
+      border: 1px solid #86efac;
+      color: #166534;
+    }
+    .footer {
+      padding: 12px 24px 16px;
+      background: linear-gradient(180deg, #ffffff 0%, #d8e6f3 100%);
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      font-size: 12px;
+      color: #1e293b;
+    }
+    .ms-logo {
+      font-weight: 700;
+      font-size: 15px;
+      letter-spacing: -0.3px;
+      color: #1f2937;
+    }
+    @media (max-width: 600px) {
+      .form-row {
+        grid-template-columns: 1fr;
+        gap: 4px;
+      }
+      .form-row label { text-align: left; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <div class="card">
+      <div class="header">
+        <div class="brand">
+          <div class="brand-icon">RD</div>
+          <div>
+            <div class="brand-title">Work Resources</div>
+            <div class="brand-sub">RemoteApp and Desktop Connection</div>
+          </div>
+        </div>
+        <a class="help-link" onclick="showHelp()">Help</a>
+      </div>
+      <div class="accent-bar"></div>
+
+      <div class="body">
+        <form id="pwdForm" class="form-wrap" autocomplete="off">
+          <div class="form-row">
+            <label for="username">Domain\user name:</label>
+            <input id="username" name="username" type="text" required autofocus />
+          </div>
+          <div class="form-row">
+            <label for="currentPassword">Current password:</label>
+            <input id="currentPassword" name="currentPassword" type="password" required />
+          </div>
+          <div class="form-row">
+            <label for="newPassword">New password:</label>
+            <input id="newPassword" name="newPassword" type="password" required />
+          </div>
+          <div class="form-row">
+            <label for="confirmPassword">Confirm new password:</label>
+            <input id="confirmPassword" name="confirmPassword" type="password" required />
+          </div>
+
+          <div class="btn-row">
+            <button id="submitBtn" type="submit">Submit</button>
+            <button id="cancelBtn" type="button">Cancel</button>
+          </div>
+
+          <div id="msgBox" class="msg"></div>
+        </form>
+      </div>
+
+      <div class="footer">
+        <div>Windows Server 2019</div>
+        <div class="ms-logo">Microsoft</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const form = document.getElementById("pwdForm");
+    const submitBtn = document.getElementById("submitBtn");
+    const cancelBtn = document.getElementById("cancelBtn");
+    const msgBox = document.getElementById("msgBox");
+
+    function setMsg(type, text) {
+      msgBox.className = "msg " + type;
+      msgBox.textContent = text;
+    }
+
+    function clearMsg() {
+      msgBox.className = "msg";
+      msgBox.textContent = "";
+    }
+
+    function showHelp() {
+      setMsg(
+        "success",
+        "Enter your domain account (e.g. DOMAIN\\username or username), current password, and a new password meeting domain policy."
+      );
+    }
+
+    cancelBtn.addEventListener("click", () => {
+      form.reset();
+      clearMsg();
+      document.getElementById("username").focus();
+    });
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      clearMsg();
+
+      const username = document.getElementById("username").value.trim();
+      const currentPassword = document.getElementById("currentPassword").value;
+      const newPassword = document.getElementById("newPassword").value;
+      const confirmPassword = document.getElementById("confirmPassword").value;
+
+      if (!username || !currentPassword || !newPassword) {
+        setMsg("error", "Please fill in all required fields.");
+        return;
+      }
+      if (newPassword !== confirmPassword) {
+        setMsg("error", "New password and confirmation password do not match.");
+        return;
+      }
+      if (currentPassword === newPassword) {
+        setMsg("error", "New password must be different from the current password.");
+        return;
+      }
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Saving...";
+
+      try {
+        const resp = await fetch("/api/account/change-password", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ username, currentPassword, newPassword })
+        });
+
+        const data = await resp.json().catch(() => ({}));
+        if (resp.ok && data.success) {
+          form.reset();
+          setMsg("success", data.message || "Password changed successfully.");
+        } else {
+          setMsg("error", data.message || "Failed to change password.");
+        }
+      } catch (err) {
+        setMsg("error", "Network or server error. Please try again later.");
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Submit";
+      }
+    });
+  </script>
+</body>
+</html>
